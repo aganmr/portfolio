@@ -1,12 +1,23 @@
+import { useEffect, useRef, useState } from "react";
 import { profile } from "../data/content";
 import GithubIcon from "./GithubIcon";
 import githubIcon from "../assets/github.svg";
 
 export default function Hero() {
+  const [photoLoaded, setPhotoLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  // A cached image may be complete before onLoad can fire.
+  useEffect(() => {
+    if (imgRef.current?.complete) setPhotoLoaded(true);
+  }, []);
   return (
     <header className="hero" id="top">
       <div className="hero-text">
-        <h1 className="typewriter">Hi, I'm {profile.firstName}</h1>
+        <h1 className="typewriter">
+          Hi, I'm {profile.firstName}
+          <span className="typewriter-caret" aria-hidden="true" />
+        </h1>
         <p className="role">{profile.role}</p>
         <p className="lede">
           Experienced in <b>Embedded Firmware</b> and <b>Mobile
@@ -40,7 +51,13 @@ export default function Hero() {
         </div>
       </div>
       <div className="hero-img">
-        <img src={profile.image} alt="Portrait of Mark Rey Agan" />
+        <img
+          ref={imgRef}
+          src={profile.image}
+          alt="Portrait of Mark Rey Agan"
+          className={photoLoaded ? "loaded" : ""}
+          onLoad={() => setPhotoLoaded(true)}
+        />
       </div>
     </header>
   );

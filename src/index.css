@@ -240,6 +240,14 @@ nav {
 .hero-img img {
   max-width: 340px;
   filter: drop-shadow(var(--pic-shadow));
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.hero-img img.loaded {
+  opacity: 1;
+  transform: scale(1);
 }
 
 h1 {
@@ -250,16 +258,25 @@ h1 {
   font-weight: 800;
 }
 
-/* typewriter: 12ch = "Hi, I'm Mark" */
+/* typewriter: 12ch = "Hi, I'm Mark". The caret is an inline span in the
+   text flow (not the box border) so it hugs the last letter even though
+   the text is slightly narrower than 12ch. */
 .typewriter {
   display: inline-block;
   overflow: hidden;
   white-space: nowrap;
   width: 0;
-  border-right: 3px solid var(--accent);
-  animation:
-    typing 2.2s steps(12, end) 0.4s forwards,
-    caret 0.8s step-end infinite;
+  animation: typing 2.2s steps(12, end) 0.4s forwards;
+}
+
+.typewriter-caret {
+  display: inline-block;
+  width: 3px;
+  height: 0.85em;
+  margin-left: 3px;
+  vertical-align: baseline;
+  background: var(--accent);
+  animation: caret 0.8s step-end infinite;
 }
 
 @keyframes typing {
@@ -270,7 +287,7 @@ h1 {
 
 @keyframes caret {
   50% {
-    border-color: transparent;
+    opacity: 0;
   }
 }
 
@@ -486,8 +503,30 @@ h2 {
   transform: rotate(180deg);
 }
 
+.cardbody-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+
+.cardbody-wrap.open {
+  grid-template-rows: 1fr;
+}
+
 .cardbody {
-  margin-top: 14px;
+  overflow: hidden;
+  min-height: 0;
+  visibility: hidden;
+  transition: visibility 0s linear 0.3s;
+}
+
+.cardbody-wrap.open .cardbody {
+  visibility: visible;
+  transition: visibility 0s;
+}
+
+.cardbody-inner {
+  padding-top: 14px;
 }
 
 .skrow {
@@ -781,8 +820,8 @@ footer .copy {
     font-size: 34px;
   }
 
-  .typewriter {
-    border-right-width: 2.5px;
+  .typewriter-caret {
+    width: 2.5px;
   }
 
   .role {

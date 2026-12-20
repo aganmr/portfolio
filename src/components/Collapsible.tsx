@@ -35,11 +35,17 @@ export default function Collapsible({
         </span>
         <img className={`chev${open ? " chev-open" : ""}`} src={chevron} alt="" />
       </button>
-      {open && (
-        <div id={bodyId} className="cardbody">
-          {children}
+      {/* Always mounted so the grid-rows transition can animate both ways.
+          `inert` keeps the collapsed content out of the tab order. */}
+      <div
+        id={bodyId}
+        className={`cardbody-wrap${open ? " open" : ""}`}
+        inert={!open}
+      >
+        <div className="cardbody">
+          <div className="cardbody-inner">{children}</div>
         </div>
-      )}
+      </div>
     </div>
   );
 }
