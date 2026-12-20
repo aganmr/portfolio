@@ -1,0 +1,329 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root{
+    --bg:#1b1c2e; --card:#23253D; --card2:#2a2d4a;
+    --accent:#FBA547; --green:#46C976;
+    --text:hsl(0,0%,75%); --heading:hsl(0,0%,95%);
+    --border:rgba(255,255,255,0.07);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;width:390px;overflow:hidden;
+    font:15px/1.5 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text)}
+  img{display:block}
+  a{color:var(--accent);text-decoration:none}
+  .wrap{max-width:390px;margin:0 auto;padding:0 18px}
+
+  /* ---------- Nav ---------- */
+  nav{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;
+    height:56px;padding:0 18px;background:rgba(27,28,46,0.92);border-bottom:1px solid var(--border)}
+  .logo{font-weight:700;color:var(--heading);font-size:15.5px}
+  .logo span{color:var(--accent)}
+  .burger{display:flex;flex-direction:column;gap:4px}
+  .burger i{width:20px;height:2px;background:var(--heading);display:block}
+
+  /* ---------- Hero ---------- */
+  .hero{display:flex;flex-direction:column;align-items:center;padding:36px 0 40px;text-align:center}
+  .hero img.profile{width:230px;filter:drop-shadow(0 14px 30px rgba(0,0,0,.45))}
+  h1{font-size:34px;line-height:1.15;color:var(--heading);margin:22px 0 4px;font-weight:800}
+  .caret{display:inline-block;width:2.5px;height:28px;background:var(--accent);
+    vertical-align:-3px;margin-left:4px}
+  .role{font-size:18px;font-weight:600;color:var(--accent);margin:0 0 14px}
+  .lede{font-size:14.5px;max-width:320px;margin:0 0 20px}
+  .lede b{color:var(--heading)}
+  .socials{display:flex;gap:16px;margin-bottom:22px}
+  .socials img{width:30px;height:30px}
+  .btn{display:inline-block;background:var(--accent);color:#1b1c2e;font-weight:700;
+    font-size:14px;padding:10px 22px;border-radius:8px}
+
+  /* ---------- Sections ---------- */
+  section{padding:44px 0}
+  .label{font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+    color:var(--green);margin:0 0 4px}
+  h2{font-size:26px;color:var(--heading);margin:0 0 22px;font-weight:800}
+  p{margin:0 0 12px}
+
+  /* ---------- About ---------- */
+  .checkrow{display:flex;align-items:flex-start;gap:10px;margin:7px 0;font-size:14px}
+  .checkrow img{width:15px;height:15px;margin-top:4px;flex:none}
+  .stat{display:flex;align-items:center;gap:12px;margin:22px 0 10px}
+  .stat .num{font-size:46px;font-weight:800;color:var(--accent);line-height:1}
+  .stat .cap{font-size:14px}
+  .about-pic{margin-top:26px;display:flex;justify-content:center}
+  .about-pic img{width:220px}
+
+  /* ---------- Skills ---------- */
+  .skgrid{display:flex;flex-direction:column;gap:14px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+  .cardhead{display:flex;align-items:center;gap:12px}
+  .cardhead .ic{width:30px;height:30px;flex:none}
+  .cardhead .t{flex:1}
+  .cardhead .t b{display:block;color:var(--heading);font-size:15.5px}
+  .cardhead .t small{color:var(--text);font-size:12.5px}
+  .cardhead .chev{width:18px;height:18px;opacity:.7}
+  .skrow{display:flex;align-items:center;gap:10px;margin-top:12px}
+  .skrow .sic{width:24px;height:24px;flex:none}
+  .skrow .sname{width:110px;font-size:13.5px;color:var(--heading)}
+  .skrow .bar{flex:1;height:7px;background:var(--card2);border-radius:4px;overflow:hidden}
+  .skrow .bar i{display:block;height:100%;background:var(--green);border-radius:4px}
+  .skrow .lvl{width:74px;text-align:right;font-size:12px;color:var(--text)}
+
+  /* ---------- Experience ---------- */
+  .timeline{display:flex;flex-direction:column;gap:14px;margin-bottom:44px}
+  .tcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+  .tcard b{color:var(--heading);font-size:15.5px;display:block}
+  .tcard .sub{font-style:italic;font-size:12.5px;margin:2px 0 10px}
+  .tcard .job{color:var(--heading);font-weight:600;font-size:14px;margin-bottom:6px}
+  .tdate{display:flex;align-items:center;gap:8px;font-size:13px}
+  .tdate img{width:14px;height:14px}
+
+  .jobblock{margin-bottom:36px}
+  .jobblock h3{font-size:19px;color:var(--heading);margin:0 0 3px;font-weight:800}
+  .jobblock h3 span{color:var(--accent);font-weight:700}
+  .jobblock .jsub{margin:0 0 14px;font-size:13.5px}
+
+  .projgrid{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+  .proj{background:var(--card);border:1px solid var(--border);border-radius:12px;
+    padding:16px;display:flex;flex-direction:column}
+  .proj img.shot{width:100%;border-radius:8px;margin-bottom:12px;background:#15162a}
+  .badges{display:flex;gap:10px;margin-bottom:10px}
+  .badges img{height:30px}
+  .proj b{color:var(--heading);font-size:15px}
+  .proj .prole{font-size:12.5px;color:var(--green);margin:2px 0 8px}
+  .proj .feat{font-size:13px;margin:4px 0;display:flex;gap:8px;align-items:flex-start}
+  .proj .feat img{width:13px;height:13px;margin-top:3.5px;flex:none}
+
+  /* ---------- Footer ---------- */
+  footer{border-top:1px solid var(--border);padding:28px 18px 36px;text-align:center}
+  footer p{font-size:11.5px;color:hsl(0,0%,55%);margin:0 auto 8px}
+  footer .copy{font-size:12.5px;color:var(--text)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Mark Rey Agan<span>.</span></div>
+  <div class="burger"><i></i><i></i><i></i></div>
+</nav>
+
+<div class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <div class="hero">
+    <img class="profile" src="D:/projects/portfolio/src/assets/profile.svg" alt="Mark Rey Agan">
+    <h1>Hi, I'm Mark<span class="caret"></span></h1>
+    <p class="role">Software Engineer</p>
+    <p class="lede">Experienced in <b>Embedded Firmware</b> and <b>Mobile
+      Applications</b> development, based in Consolacion, Cebu, PH.</p>
+    <div class="socials">
+      <img src="D:/projects/portfolio/src/assets/linkedin.svg" alt="LinkedIn">
+      <img src="D:/projects/portfolio/src/assets/github.svg" alt="GitHub">
+      <img src="D:/projects/portfolio/src/assets/gmail.svg" alt="Email">
+    </div>
+    <a class="btn" href="mailto:markagan07@gmail.com">Get in touch</a>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <p class="label">About</p>
+    <h2>About me</h2>
+    <p>My name is <b style="color:var(--heading)">Mark Rey Agan</b>. I am constantly
+      seeking new interests and opportunities for growth and am not one to shy away
+      from challenges.</p>
+    <p>Whether it's tackling complex problems at work, taking on new and exciting
+      projects, or pursuing personal goals, I embrace each challenge with enthusiasm
+      and determination.</p>
+    <div class="checkrow"><img src="D:/projects/portfolio/src/assets/check-circle-outline.svg"><span>Linux Kernel and Bootloader Firmware</span></div>
+    <div class="checkrow"><img src="D:/projects/portfolio/src/assets/check-circle-outline.svg"><span>React Native Mobile Development</span></div>
+    <div class="checkrow"><img src="D:/projects/portfolio/src/assets/check-circle-outline.svg"><span>UI/UX Designing</span></div>
+    <div class="checkrow"><img src="D:/projects/portfolio/src/assets/check-circle-outline.svg"><span>Outdoor and indoor positioning / tracking</span></div>
+    <div class="stat"><span class="num">6+</span><span class="cap">Years of<br>Industry Experience</span></div>
+    <div class="about-pic"><img src="D:/projects/portfolio/src/assets/toon1.svg" alt=""></div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section id="skills">
+    <p class="label">Skills</p>
+    <h2>Technical skills</h2>
+    <div class="skgrid">
+
+      <div class="card">
+        <div class="cardhead">
+          <img class="ic" src="D:/projects/portfolio/src/assets/expansion-card-variant.svg" alt="">
+          <div class="t"><b>Embedded Firmware</b><small>4 years, ongoing</small></div>
+          <img class="chev" src="D:/projects/portfolio/src/assets/chevron-down.svg" alt="">
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cardhead">
+          <img class="ic" src="D:/projects/portfolio/src/assets/tablet-cellphone.svg" alt="">
+          <div class="t"><b>Mobile Development</b><small>6+ years</small></div>
+          <img class="chev" src="D:/projects/portfolio/src/assets/chevron-down.svg" alt="" style="transform:rotate(180deg)">
+        </div>
+        <div class="skrow">
+          <img class="sic" src="D:/projects/portfolio/src/assets/icons8-react-native.svg" alt="">
+          <span class="sname">React Native</span>
+          <span class="bar"><i style="width:92%"></i></span>
+          <span class="lvl">Expert</span>
+        </div>
+        <div class="skrow">
+          <img class="sic" src="D:/projects/portfolio/src/assets/icons8-javascript.svg" alt="">
+          <span class="sname">JavaScript</span>
+          <span class="bar"><i style="width:80%"></i></span>
+          <span class="lvl">Advanced</span>
+        </div>
+        <div class="skrow">
+          <img class="sic" src="D:/projects/portfolio/src/assets/icons8-typescript.svg" alt="">
+          <span class="sname">TypeScript</span>
+          <span class="bar"><i style="width:65%"></i></span>
+          <span class="lvl">Advanced</span>
+        </div>
+        <div class="skrow">
+          <img class="sic" src="D:/projects/portfolio/src/assets/icons8-adobe-xd.svg" alt="">
+          <span class="sname">Adobe XD</span>
+          <span class="bar"><i style="width:40%"></i></span>
+          <span class="lvl">Working</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cardhead">
+          <img class="ic" src="D:/projects/portfolio/src/assets/cloud-tags.svg" alt="">
+          <div class="t"><b>Back-end Technologies</b><small>1 year</small></div>
+          <img class="chev" src="D:/projects/portfolio/src/assets/chevron-down.svg" alt="">
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cardhead">
+          <img class="ic" src="D:/projects/portfolio/src/assets/tools.svg" alt="">
+          <div class="t"><b>Productivity / Utility Tools</b><small>2018 – Present</small></div>
+          <img class="chev" src="D:/projects/portfolio/src/assets/chevron-down.svg" alt="">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section id="experience">
+    <p class="label">Experience</p>
+    <h2>Where I've worked</h2>
+
+    <div class="timeline">
+      <div class="tcard">
+        <b>Spingine Corporation</b>
+        <p class="sub">A start-up company based in Cebu City, PH</p>
+        <p class="job">Mobile Applications Developer</p>
+        <div class="tdate"><img src="D:/projects/portfolio/src/assets/calendar-month.svg" alt="">2018 – 2020</div>
+      </div>
+      <div class="tcard">
+        <b>Kyocera Document Solutions Development PH</b>
+        <p class="sub">An international company based in Osaka, Japan</p>
+        <p class="job">Embedded Firmware Engineer</p>
+        <div class="tdate"><img src="D:/projects/portfolio/src/assets/calendar-month.svg" alt="">2021 – Present</div>
+      </div>
+    </div>
+
+    <div class="jobblock">
+      <h3>Firmware Engineer <span>@ Kyocera</span></h3>
+      <p class="jsub">Low and High-end Printer Firmware</p>
+
+      <div class="card">
+        <div class="cardhead">
+          <div class="t"><b>Team Leader Responsibilities</b><small>OS Leader for new printer models</small></div>
+          <img class="chev" src="D:/projects/portfolio/src/assets/chevron-down.svg" alt="" style="transform:rotate(180deg)">
+        </div>
+        <div class="checkrow"><img src="D:/projects/portfolio/src/assets/check-circle-outline.svg"><span>Support the Project Leader during the entire lifecycle of firmware development</span></div>
+        <div class="checkrow"><img src="D:/projects/portfolio/src/assets/check-circle-outline.svg"><span>Oversee sprints for OS tasks and support team members to meet the overall schedule</span></div>
+        <div class="checkrow"><img src="D:/projects/portfolio/src/assets/check-circle-outline.svg"><span>Provide guidance and support team members on technical issues during implementations</span></div>
+        <div class="checkrow"><img src="D:/projects/portfolio/src/assets/check-circle-outline.svg"><span>Ensure the firmware meets required specifications — code reviews and test scenario creation</span></div>
+        <div class="checkrow"><img src="D:/projects/portfolio/src/assets/check-circle-outline.svg"><span>Encourage innovation and generate ideas for code efficiency and performance</span></div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <div class="cardhead">
+          <div class="t"><b>Linux OS Drivers Handled</b><small>Kernel and Bootloader drivers</small></div>
+          <img class="chev" src="D:/projects/portfolio/src/assets/chevron-down.svg" alt="">
+        </div>
+      </div>
+    </div>
+
+    <div class="jobblock">
+      <h3>Mobile App Developer <span>@ Spingine</span></h3>
+      <p class="jsub">Asset Tracking and Logistics Applications</p>
+      <div class="projgrid">
+        <div class="proj">
+          <img class="shot" src="D:/projects/portfolio/src/assets/maps-1.svg" alt="GPS Asset Tracker">
+          <div class="badges">
+            <img src="D:/projects/portfolio/src/assets/google_play_link.svg" alt="Google Play">
+            <img src="D:/projects/portfolio/src/assets/app_store_link.svg" alt="App Store">
+          </div>
+          <b>GPS Asset Tracker</b>
+          <p class="prole">Lead Developer &amp; UI/UX Designer</p>
+          <p class="feat"><img src="D:/projects/portfolio/src/assets/check-circle-outline.svg"><span>GPS location and speed with Google Maps overlay</span></p>
+          <p class="feat"><img src="D:/projects/portfolio/src/assets/check-circle-outline.svg"><span>AWS Cognito auth, DynamoDB, S3</span></p>
+          <p class="feat"><img src="D:/projects/portfolio/src/assets/check-circle-outline.svg"><span>MQTT pub/sub for live data streaming</span></p>
+        </div>
+        <div class="proj">
+          <img class="shot" src="D:/projects/portfolio/src/assets/indoor.svg" alt="Indoor Tracker">
+          <div class="badges"><img src="D:/projects/portfolio/src/assets/unreleased_1.svg" alt="Unreleased"></div>
+          <b>High-Precision Indoor Tracker</b>
+          <p class="prole">Solo Developer &amp; UI/UX Designer</p>
+          <p class="feat"><img src="D:/projects/portfolio/src/assets/check-circle-outline.svg"><span>UWB positioning over Bluetooth LE</span></p>
+          <p class="feat"><img src="D:/projects/portfolio/src/assets/check-circle-outline.svg"><span>DWM1001C module, tags and anchors</span></p>
+          <p class="feat"><img src="D:/projects/portfolio/src/assets/check-circle-outline.svg"><span>three.js map visualization, demoed at a conference</span></p>
+        </div>
+        <div class="proj">
+          <img class="shot" src="D:/projects/portfolio/src/assets/configurator.svg" alt="Configurator">
+          <div class="badges"><img src="D:/projects/portfolio/src/assets/unreleased_2.svg" alt="Unreleased"></div>
+          <b>GPS Tracker Configurator</b>
+          <p class="prole">Lead Developer &amp; UI/UX Designer</p>
+          <p class="feat"><img src="D:/projects/portfolio/src/assets/check-circle-outline.svg"><span>WiFi communication with the tracker</span></p>
+          <p class="feat"><img src="D:/projects/portfolio/src/assets/check-circle-outline.svg"><span>Send commands, set initial settings</span></p>
+          <p class="feat"><img src="D:/projects/portfolio/src/assets/check-circle-outline.svg"><span>Live status and information display</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="jobblock">
+      <h3>Personal Projects</h3>
+      <p class="jsub">Public projects released on my own time</p>
+      <div class="projgrid">
+        <div class="proj">
+          <img class="shot" src="D:/projects/portfolio/src/assets/python_app.png" alt="Steam Input Disabler">
+          <div class="badges">
+            <img src="D:/projects/portfolio/src/assets/github_link.svg" alt="GitHub repo">
+            <img src="D:/projects/portfolio/src/assets/youtube_link.svg" alt="YouTube tutorial">
+          </div>
+          <b>Steam Input Disabler</b>
+          <p class="prole">Python · Tkinter · Linux / Windows</p>
+          <p class="feat"><img src="D:/projects/portfolio/src/assets/check-circle-outline.svg"><span>Disables Steam input for non-Steam games</span></p>
+          <p class="feat"><img src="D:/projects/portfolio/src/assets/check-circle-outline.svg"><span>AppImage build for Linux, made with the Steam Deck in mind</span></p>
+        </div>
+        <div class="proj">
+          <img class="shot" src="D:/projects/portfolio/src/assets/screenshot.png" alt="EZ Downloader">
+          <div class="badges"><img src="D:/projects/portfolio/src/assets/github_link.svg" alt="GitHub repo"></div>
+          <b>EZ Downloader</b>
+          <p class="prole">Python · Tkinter · Windows</p>
+          <p class="feat"><img src="D:/projects/portfolio/src/assets/check-circle-outline.svg"><span>Downloads games from specific sites via direct links</span></p>
+          <p class="feat"><img src="D:/projects/portfolio/src/assets/check-circle-outline.svg"><span>URL scraping with multi-threading support</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p>All trademarks, logos and brand names are the property of their respective owners.
+     All company, product and service names used in this site are for identification
+     purposes only.</p>
+  <p class="copy">© 2026 Mark Rey Agan</p>
+</footer>
+
+</body>
+</html>
