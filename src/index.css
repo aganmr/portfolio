@@ -297,33 +297,19 @@ h1 {
   margin-bottom: 30px;
 }
 
-.socials a img {
+.socials a img,
+.socials a svg {
   width: 34px;
   height: 34px;
   transition: transform 0.2s ease;
 }
 
-.socials a:hover img {
-  transform: scale(1.25);
-  filter: drop-shadow(var(--icon-shadow));
+.socials a svg {
+  color: var(--heading);
 }
 
-/* Monochrome social icon (GitHub): painted per theme via a CSS mask */
-.icon-mask {
-  display: inline-block;
-  width: 34px;
-  height: 34px;
-  background-color: var(--heading);
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
-  -webkit-mask-size: contain;
-  mask-size: contain;
-  transition: transform 0.2s ease;
-}
-
-.socials a:hover .icon-mask {
+.socials a:hover img,
+.socials a:hover svg {
   transform: scale(1.25);
   filter: drop-shadow(var(--icon-shadow));
 }
@@ -515,6 +501,10 @@ h2 {
   width: 26px;
   height: 26px;
   flex: none;
+}
+
+.skrow svg {
+  color: var(--heading);
 }
 
 .skrow .sname {
@@ -772,7 +762,8 @@ footer .copy {
   }
 
   .hero {
-    flex-direction: column;
+    flex-direction: column-reverse;
+    align-items: center;
     text-align: center;
     padding: 36px 0 40px;
     gap: 24px;
@@ -810,8 +801,13 @@ footer .copy {
     margin-bottom: 22px;
   }
 
+  .socials,
+  .hero-actions {
+    justify-content: center;
+  }
+
   .socials a img,
-  .socials .icon-mask {
+  .socials a svg {
     width: 30px;
     height: 30px;
   }

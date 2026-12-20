@@ -1,5 +1,5 @@
 import { profile } from "../data/content";
-import MaskedIcon from "./MaskedIcon";
+import GithubIcon from "./GithubIcon";
 import githubIcon from "../assets/github.svg";
 
 export default function Hero() {
@@ -22,8 +22,8 @@ export default function Hero() {
               aria-label={social.label}
             >
               {social.icon === githubIcon ? (
-                /* Monochrome icon: masked so it can be painted per theme */
-                <MaskedIcon src={social.icon} />
+                /* Monochrome icon: inlined so it can be painted per theme */
+                <GithubIcon className="social-icon" />
               ) : (
                 <img src={social.icon} alt={social.label} />
               )}

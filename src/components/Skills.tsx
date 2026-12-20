@@ -1,7 +1,7 @@
 import { skillGroups, type SkillLevel } from "../data/content";
 import githubIcon from "../assets/github.svg";
 import Collapsible from "./Collapsible";
-import MaskedIcon from "./MaskedIcon";
+import GithubIcon from "./GithubIcon";
 import Section from "./Section";
 
 const levelWidth: Record<SkillLevel, string> = {
@@ -25,8 +25,8 @@ export default function Skills() {
             {group.skills.map((skill) => (
               <div className="skrow" key={skill.name}>
                 {skill.icon === githubIcon ? (
-                  /* Monochrome icon: masked so it can be painted per theme */
-                  <MaskedIcon src={skill.icon} className="sic" />
+                  /* Monochrome icon: inlined so it can be painted per theme */
+                  <GithubIcon className="sic" />
                 ) : (
                   <img className="sic" src={skill.icon} alt="" />
                 )}
