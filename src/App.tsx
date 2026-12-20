@@ -1,30 +1,27 @@
-import "./App.css"
-// import Toolbar from "./Toolbar.tsx"
-import Landing from "./Landing.tsx"
-import About from "./About.tsx"
-// import Education from "./Education.tsx"
-import Skills from "./Skills.tsx"
-import Experience from "./Experience.tsx"
-import Footer from "./Footer.tsx"
+import Nav from "./components/Nav";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import Skills from "./components/Skills";
+import Experience from "./components/Experience";
+// Education is wired up but intentionally not shown yet —
+// uncomment once its placement in the page is decided.
+// import Education from "./components/Education";
+import Footer from "./components/Footer";
 
-function App() {
-
+export default function App() {
   return (
     <>
-      {/* <Toolbar/> */}
-      <Landing/>
-      {/* <div style={{display: 'flex', flexDirection: 'row', justifySelf: 'center'}} className="blob">
-        <img src={mouse} ></img>
-        <p className="little_text">Scroll down</p>
-        <img src={mouse_down} ></img>
-      </div> */}
-      <About/>
-      {/* <Education/> */}
-      <Skills/>
-      <Experience/>
-      <Footer/>
+      <Nav />
+      <main>
+        <div className="wrap">
+          <Hero />
+          <About />
+          <Skills />
+          <Experience />
+          {/* <Education /> */}
+        </div>
+      </main>
+      <Footer />
     </>
-  )
+  );
 }
-
-export default App

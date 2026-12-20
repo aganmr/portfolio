@@ -1,0 +1,47 @@
+import { profile } from "../data/content";
+import MaskedIcon from "./MaskedIcon";
+import githubIcon from "../assets/github.svg";
+
+export default function Hero() {
+  return (
+    <header className="hero" id="top">
+      <div className="hero-text">
+        <h1 className="typewriter">Hi, I'm {profile.firstName}</h1>
+        <p className="role">{profile.role}</p>
+        <p className="lede">
+          Experienced in <b>Embedded Firmware</b> and <b>Mobile
+          Applications</b> development, based in {profile.location}.
+        </p>
+        <div className="socials">
+          {profile.socials.map((social) => (
+            <a
+              key={social.label}
+              href={social.href}
+              target={social.href.startsWith("mailto:") ? undefined : "_blank"}
+              rel="noreferrer"
+              aria-label={social.label}
+            >
+              {social.icon === githubIcon ? (
+                /* Monochrome icon: masked so it can be painted per theme */
+                <MaskedIcon src={social.icon} />
+              ) : (
+                <img src={social.icon} alt={social.label} />
+              )}
+            </a>
+          ))}
+        </div>
+        <div className="hero-actions">
+          <a className="btn" href="mailto:markagan07@gmail.com">
+            Get in touch
+          </a>
+          <a className="btn ghost" href="#experience">
+            View my work
+          </a>
+        </div>
+      </div>
+      <div className="hero-img">
+        <img src={profile.image} alt="Portrait of Mark Rey Agan" />
+      </div>
+    </header>
+  );
+}
