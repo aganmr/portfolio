@@ -17,10 +17,17 @@ first; all animation work happens in a separate post-deploy phase.
 - **Mockup:** `plans/warm-minimal/mockup.html` — saved copy of the scratch
   mockup (`portfolio-draft/alt/minimal.html`, rendered via `cdp-shot.js`);
   reference for all dimensions, spacing, and copy below
-- **Palette:**
-  - bg `#f4f5fb` (live light-theme background), ink `#221B12`, body gray
-    `#6B6152`, faint `#9C917C`, hairline `#E0D6BF`, accent `#F26A21`
-    (hover states only); CTA button `#f08c1e` (live light-theme button color)
+- **Palette (light):** bg `#f4f5fb` (live light-theme background), ink `#221B12`,
+  body gray `#6B6152`, faint `#9C917C`, hairline `#E0D6BF`, accent `#F26A21`
+  (hover states only); CTA button `#f08c1e` (live light-theme button color)
+- **Palette (dark):** bg `#1b1c2e` (live dark-theme background), ink
+  `hsl(0,0%,95%)`, gray `hsl(0,0%,75%)`, faint `hsl(0,0%,55%)`, hairline
+  `rgba(255,255,255,0.07)`, accent + CTA `#fba547` (CTA text `#1b1c2e`);
+  dot texture + hero dot field flip to white (`rgba(255,255,255,0.05)` /
+  `0.16`)
+- **Theme toggle:** same pill switch as the live site (58×30 track, sliding
+  knob, sun/moon icons), `localStorage` + pre-paint script; mockup default
+  is light
 - **Texture:** page-wide faint halftone dots — `radial-gradient(ink 4.5% 1px, transparent 1px)`, 14px grid
 - **Type:** Inter 400/500/600, same font-loading approach the site already uses
   (Google Fonts `<link>`)
@@ -31,7 +38,7 @@ first; all animation work happens in a separate post-deploy phase.
 
 | Area | Spec |
 |---|---|
-| Top bar | name left / anchor nav right (About, Skills, Experience, Projects), 1px bottom hairline, 26px vertical padding |
+| Top bar | name left / anchor nav right (About, Skills, Experience, Projects) + theme toggle pill, 1px bottom hairline, 26px vertical padding |
 | Hero | kicker "PORTFOLIO · 2027"; h1 "Hi, I'm Mark" (72px, −0.035em tracking); two paragraphs (17px, 1.6 leading, 52ch); meta row with "—" separators (location · focus · open to work) |
 | Hero CTA row | single 52ch row, 22px below the meta line (same gap as paragraph→meta): solid "Get in touch" (`#f08c1e`, white text, 8px radius, scale-on-hover) + ghost "View projects" (transparent, 1px hairline) on the left; LinkedIn + GitHub icons right-aligned to the column edge. Gmail icon dropped — "Get in touch" is the mailto link |
 | Hero icons | 34px; LinkedIn = brand-color `linkedin.svg` asset (hairline circle), GitHub = inline ink octocat; hover scale 1.25 + soft drop-shadow (same behavior as the live site's `.socials`) |
@@ -122,8 +129,8 @@ Bio: unchanged (two paragraphs). Right column = **Education** (replaces old Focu
 
 ## Open questions (block build, ask owner)
 
-1. **Theme:** single warm theme (drop the dark/light toggle + pre-paint script),
-   or build a dark variant of this palette too? Mockup is light-only.
+1. **Theme:** ✅ decided — keep the live site's light/dark toggle; dark uses
+   the current `#1b1c2e` background (see palette above)
 2. **Typewriter:** drop it (new hero is a static heading)?
 3. **Mobile hero:** photo above or below the text? Target ~220–260px field?
 4. **Nav:** keep the 4 anchor links? Add a Projects Overview link? Add a Contact link?
