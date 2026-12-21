@@ -221,6 +221,42 @@
   footer { border-top: 1px solid var(--line); }
   footer .wrap { display: flex; justify-content: space-between; padding-top: 30px; padding-bottom: 34px; font-size: 12.5px; color: var(--faint); }
   footer a:hover { color: var(--accent); }
+
+  /* burger (mobile) */
+  .burger { display: none; flex-direction: column; gap: 4px; background: none; border: none; padding: 6px; cursor: pointer; }
+  .burger span { display: block; width: 18px; height: 2px; background: var(--ink); border-radius: 1px; }
+  .top { position: relative; }
+
+  /* ---- mobile ---- */
+  @media (max-width: 768px) {
+    .wrap { padding: 0 24px; }
+    .top nav { display: none; }
+    .burger { display: flex; }
+    .top.open nav {
+      display: flex; flex-direction: column; gap: 16px;
+      position: absolute; top: 100%; left: 0; right: 0; z-index: 10;
+      background: var(--bg); border-bottom: 1px solid var(--line);
+      padding: 20px 24px 26px;
+    }
+    .hero .wrap { padding-top: 56px; padding-bottom: 56px; }
+    .hero-row { flex-direction: column-reverse; align-items: stretch; gap: 40px; }
+    .photo-zone { width: 300px; height: 300px; margin: 0 auto; }
+    .photo-zone img { width: 200px; }
+    .kicker { text-align: center; }
+    h1 { font-size: 44px; text-align: center; }
+    .hero-sub { font-size: 15.5px; }
+    .hero-meta { flex-wrap: wrap; gap: 14px; }
+    .hero-cta { flex-direction: column-reverse; align-items: center; gap: 18px; }
+    .sec { padding-top: 44px; padding-bottom: 28px; }
+    .ov-intro { display: none; }
+    .ov-grid { grid-template-columns: 1fr; gap: 64px 0; }
+    .ov-split { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; padding-bottom: 48px; }
+    .skills-grid { grid-template-columns: 1fr 1fr; gap: 28px; padding-bottom: 48px; }
+    .xrow { grid-template-columns: 1fr; gap: 6px; padding: 26px 0; }
+    .xrow:last-child { margin-bottom: 48px; }
+    .pgrid { grid-template-columns: 1fr; gap: 40px; padding-bottom: 48px; }
+  }
 </style>
 </head>
 <body>
@@ -254,6 +290,9 @@
             <path d="M15.6 17.8l.35.9.9.35-.9.35-.35.9-.35-.9-.9-.35.9-.35z" fill="#fff" />
           </svg>
         </span>
+      </button>
+      <button type="button" class="burger" aria-label="Toggle menu" onclick="document.querySelector('.top').classList.toggle('open')">
+        <span></span><span></span><span></span>
       </button>
     </div>
   </div>
@@ -291,7 +330,7 @@
 <section id="overview">
   <div class="wrap">
     <div class="sec"><h2>Projects Overview</h2><span class="idx">01</span></div>
-    <p class="ov-intro">All apps listed below are publicly released, except for private or unreleased ones still in development.<br>Full context for the work projects are shown in <a href="#experience">Experience</a> ↓</p>
+    <p class="ov-intro">All apps listed below are publicly released, except for private or unreleased ones still in development.<br>Full context for the work projects are shown in <a href="#projects">Projects</a> ↓</p>
     <div class="ov-grid">
       <div class="ov-col">
         <div class="ov-head">Before AI (generative/agentic)</div>
@@ -339,7 +378,7 @@
           </div>
         </div>
         <div class="ov-group">
-          <div class="ov-glabel">Personal</div>
+          <div class="ov-glabel">Personal · 2024</div>
           <div class="ov-split">
             <div class="ov-item">
               <div class="ov-name">Steam Input Disabler</div>
@@ -365,7 +404,7 @@
           </div>
         </div>
         <div class="ov-group">
-          <div class="ov-glabel">Personal · 2025 — present</div>
+          <div class="ov-glabel">Personal · 2026 — present</div>
           <div class="ov-split">
           <div class="ov-item">
             <div class="ov-name">Git Account Switcher</div>

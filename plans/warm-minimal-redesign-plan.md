@@ -43,12 +43,13 @@ first; all animation work happens in a separate post-deploy phase.
 | Hero CTA row | single 52ch row, 22px below the meta line (same gap as paragraph→meta): solid "Get in touch" (`#f08c1e`, white text, 8px radius, scale-on-hover) + ghost "View projects" (transparent, 1px hairline) on the left; LinkedIn + GitHub icons right-aligned to the column edge. Gmail icon dropped — "Get in touch" is the mailto link |
 | Hero icons | 34px; LinkedIn = brand-color `linkedin.svg` asset (hairline circle), GitHub = inline ink octocat; hover scale 1.25 + soft drop-shadow (same behavior as the live site's `.socials`) |
 | Hero right | 425×447 dot field (15px dot grid, 18% ink), margin `0 -8px -336px 0`; 320px circular photo centered in it; **field is frozen (owner-locked)** — h1 top sits just under the field's top edge, and the left column's bottom edge (CTA row) aligns with the field's bottom edge |
-| Projects Overview (01) | new section before About; intro line under the header; two 72px-gapped columns "Before AI (generative/agentic)" / "With AI workflows"; each column = company/personal groups (uppercase labels, hairline under column headers only); items in a **row-by-row 2-col grid** (40px gap, left-aligned fill — NOT CSS multi-columns): name / role · platform · status / short note; no per-item hairlines, no links |
+| Projects Overview (01) | new section before About; intro line under the header; two 72px-gapped columns "Before AI (generative/agentic)" / "With AI workflows"; each column = company/personal groups (uppercase labels, hairline under column headers only) — Before AI: Kurofune · 2025 — present / Kyocera · 2021 — 2025 / Spingine · 2018 — 2020 / Personal · 2024; With AI: Kurofune · 2025 — present / Personal · 2026 — present; items in a **row-by-row 2-col grid** (40px gap, left-aligned fill — NOT CSS multi-columns): name / role · platform · status / short note; no per-item hairlines, no links |
 | About (02) | 2-col grid (1.4fr bio / 0.8fr Education); Education entries school / detail / year, hairline-divided |
 | Skills (03) | 4 columns (Mobile, Embedded, Back-end, Tools); no years; level labels Familiar / Proficient / Expert |
 | Experience (04) | 150px date column + role (h3) / company (gray line) / 2–4 bullets; rows hairline-divided |
 | Projects (05) | 2-col card grid; uppercase group labels (Kurofune / Spingine / Personal) span both columns; 16 cards: 8:5 letterboxed screenshot (black bars via `object-fit: contain` on `#111`), title, purpose + tech desc (no role), store/GitHub links or status text |
 | Footer | © 2027 + email, hairline top |
+| Mobile (≤768px) | hero stacks: dot field + photo (300px field / 200px photo, centered) → kicker (centered) → h1 44px (centered) → paragraphs → meta (wraps) → CTA column (LinkedIn/GitHub icons **above** the two buttons, centered); nav = name + toggle + hamburger (4 links in a dropdown below the bar); Overview 1 col, 64px group gap, **intro hidden**; About 1 col; Skills 2 col; Experience 1 col (period above role); Projects 1 col; 24px side padding |
 
 ## Content changes (vs live `content.ts`)
 
@@ -70,7 +71,7 @@ first; all animation work happens in a separate post-deploy phase.
 
 Intro (two lines under the section header):
 *"All apps listed below are publicly released, except for private or unreleased ones still in development."* /
-*"Full context for the work projects are shown in Experience ↓"* (anchor to `#experience`)
+*"Full context for the work projects are shown in Projects ↓"* (anchor to `#projects`)
 
 **Before AI (generative/agentic):**
 - KUROFUNE · 2025 — present: KUROFUNE Passport (Lead Dev · Android + iOS — For foreigners in Japan), KUROFUNE Sports (same meta)
@@ -132,8 +133,10 @@ Bio: unchanged (two paragraphs). Right column = **Education** (replaces old Focu
 1. **Theme:** ✅ decided — keep the live site's light/dark toggle; dark uses
    the current `#1b1c2e` background (see palette above)
 2. **Typewriter:** drop it (new hero is a static heading)?
-3. **Mobile hero:** photo above or below the text? Target ~220–260px field?
-4. **Nav:** keep the 4 anchor links? Add a Projects Overview link? Add a Contact link?
+3. **Mobile hero:** ✅ decided — photo + dot field above the text (300px field
+   / 200px photo, centered); kicker + h1 centered; icons above buttons, centered
+4. **Nav:** ✅ decided — keep the 4 anchor links, no Overview/Contact links;
+   hamburger dropdown on mobile
 
 ## Technical plan
 
@@ -155,8 +158,9 @@ Bio: unchanged (two paragraphs). Right column = **Education** (replaces old Focu
   screenshots unchanged
 - **A11y/SEO:** keep existing meta/OG tags; re-verify contrast of warm grays on
   cream; keep visible focus styles + semantic landmarks
-- **Theme machinery:** if single theme chosen, remove `data-theme` toggle,
-  pre-paint script, and `?theme=` handling
+- **Theme machinery:** keep the live site's light/dark toggle — `data-theme` on
+  `<html>`, pre-paint script, `localStorage` persistence; dark palette per
+  §Design
 
 ## Phases (static page first — no new animations in this scope)
 
