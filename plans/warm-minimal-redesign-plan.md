@@ -132,7 +132,8 @@ Bio: unchanged (two paragraphs). Right column = **Education** (replaces old Focu
 
 1. **Theme:** ✅ decided — keep the live site's light/dark toggle; dark uses
    the current `#1b1c2e` background (see palette above)
-2. **Typewriter:** drop it (new hero is a static heading)?
+2. **Typewriter:** ✅ deferred — all animations (incl. typewriter) are for the
+   post-deploy phase, to be discussed there
 3. **Mobile hero:** ✅ decided — photo + dot field above the text (300px field
    / 200px photo, centered); kicker + h1 centered; icons above buttons, centered
 4. **Nav:** ✅ decided — keep the 4 anchor links, no Overview/Contact links;
@@ -178,15 +179,16 @@ Each phase = one commit (Conventional Commits).
 
 ## Post-deploy phase: animation options (all deferred, pick after static is live)
 
-Scope: hero dot field first; possible soft section reveals later. Hard rules for
-any option: honor `prefers-reduced-motion` (disable), keep it hero-only, verify
-battery/FPS on a real phone before keeping it.
+Scope: hero dot field first; possible soft section reveals + heading typewriter
+later. Hard rules for any option: honor `prefers-reduced-motion` (disable),
+keep it hero-only, verify battery/FPS on a real phone before keeping it.
 
 | Option | How | Pros | Cons | Est. effort |
 |---|---|---|---|---|
 | **1 — Traveling shimmer** | second, brighter dot layer over the field; slow diagonal `background-position` drift loop (~12–20s) | pure CSS, zero extra nodes, subtle sheen | a sweep, not a per-dot pulse | ~30 lines CSS |
 | **2 — Per-dot ripple** | field becomes a grid of ~850 dot elements; opacity/scale keyframes; delay staggered by position — **2a** diagonal wave `delay=(row+col)×~60ms`, **2b** radial pulse `delay=distance-from-photo×~40ms` (ripples outward from the photo) | true wave feel; GPU-composited; 2b matches the centered photo | ~850 nodes; continuous animation → battery; needs reduced-motion guard | ~150–250 lines |
 | **3 — Canvas** | single `<canvas>` for the field; per-frame draw with easing/speed control, optional pointer interaction | smoothest, cheapest per-frame, most flexible | most code; JS-driven; a11y story is manual | ~200 lines TS |
+| **4 — Typewriter heading** | h1 types out on load (per-character reveal + caret), static once done | playful, echoes the live site's vibe | brief layout shift while typing; needs reduced-motion guard; hero-only | ~40–60 lines |
 
 Decision: owner picks (or combines, e.g. 2b primary + option 1 as a lightweight
 fallback) after the static page is deployed.
